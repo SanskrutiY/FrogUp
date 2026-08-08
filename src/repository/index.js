@@ -155,3 +155,39 @@ export const getFromParticularDate = (date, setResponse, setError) => {
         }
     });
 };
+
+export const restoreNoteById = (id, setResponse, setError) => {
+    API({
+        method: "post",
+        url: `/api/froggy/note/${id}/restore`,
+    })
+    .then((response) => {
+        if (response.data) {
+            setResponse(response.data);
+        }
+    })
+    .catch((error) => {
+        if (error.response && error.response.data) {
+            setError(error.response.data.message);
+        } else {
+            setError("Something went wrong. Please try again.");
+        }
+    });
+};
+
+export const deleteNotePermanently = (id, setResponse, setError) => {
+    API({
+        method: "delete",
+        url: `/api/froggy/note/${id}/permanent`,
+    })
+    .then((response) => {
+        setResponse(response.data);
+    })
+    .catch((error) => {
+        if (error.response && error.response.data) {
+            setError(error.response.data.message);
+        } else {
+            setError("Something went wrong. Please try again.");
+        }
+    });
+};

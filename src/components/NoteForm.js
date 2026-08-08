@@ -1,9 +1,10 @@
 import React, { useEffect, useState, forwardRef, useImperativeHandle } from 'react';
-import { Divider, Grid, Paper, TextField, Tooltip } from '@mui/material';
+import { Divider, Grid, Paper, TextField, Tooltip, Typography } from '@mui/material';
 import { styled } from "@mui/material/styles";
 import { MOOD } from '../constants/Mood';
 import * as repository from '../repository/index';
 import { useSnackbar } from 'notistack';
+import { formatDate } from "../utils/dateUtils";
 
 const PREFIX = "NoteForm";
 const classes = {
@@ -152,9 +153,11 @@ const NoteForm = forwardRef(({ note = null }, ref) => {
         <StyledPaper sx={{
             p: 4,
             height: "100%",
+            boxSizing: "border-box",
+            overflowY: "auto",
             display: 'flex',
             flexDirection: 'column',
-            gap: 3,
+            gap: 2,
             bgcolor: "#FFFDF6",
             borderRadius: 3,
             border: "1px solid #E8DFC9",
@@ -170,6 +173,21 @@ const NoteForm = forwardRef(({ note = null }, ref) => {
                 fullWidth
             />
 
+            {/* Created date - only when opening an existing note */}
+            {note && (
+                <Typography
+                    variant="caption"
+                    sx={{
+                        color: "#9A8F82",
+                        mt: -2,
+                        ml: 1,
+                        alignSelf: "flex-end",
+                    }}
+                >
+                    Created on {formatDate(note.createdOn)}
+                </Typography>
+            )}
+
             {/* Content */}
             <TextField
                 value={content}
@@ -179,13 +197,16 @@ const NoteForm = forwardRef(({ note = null }, ref) => {
                 placeholder='Start writing ...' 
                 fullWidth
                 multiline
-                minRows={15}
-                maxRows={15}
+                sx={{
+                    flex: 1,
+                    minHeight: 0,
+                    overflowY: "auto",
+                }}
             />
             <Divider/>
 
             {/* Mood Selector */}
-            <Grid container spacing={2}>
+            <Grid container spacing={2} sx={{ flexShrink: 0 }}>
                 {/* Frog buttons here */}
                 {MOOD.map((mood) => (
                     <Grid size={2} key={mood.id}>

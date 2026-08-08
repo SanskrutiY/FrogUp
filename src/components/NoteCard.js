@@ -2,9 +2,10 @@ import React, { useState } from 'react';
 import { Card, CardContent, Typography, Box, IconButton } from '@mui/material';
 import { MOOD } from "../constants/Mood";
 import { colors } from "../theme/palette";
-import DeleteIcon from '@mui/icons-material/Delete';
+import DeleteOutlinedIcon from '@mui/icons-material/DeleteOutlined';
 import * as repository from '../repository/index';
 import { useSnackbar } from 'notistack';
+import { formatDate } from "../utils/dateUtils";
 
 // left hand side notes card list 
 export default function NoteCard({note, onClick}){
@@ -73,7 +74,17 @@ export default function NoteCard({note, onClick}){
                     />
                 </Box>
                 <Box sx={{display:"flex", flexDirection:"column", justifyContent:"center"}}>
-                    <Typography variant="h6">
+                    <Typography
+                        variant="h6"
+                        sx={{
+                            display: "-webkit-box",
+                            WebkitBoxOrient: "vertical",
+                            WebkitLineClamp: 2,
+                            overflow: "hidden",
+                            textOverflow: "ellipsis",
+                            textAlign: "left",
+                        }}
+                    >
                         {note?.noteTitle}
                     </Typography>
                 </Box>
@@ -90,7 +101,7 @@ export default function NoteCard({note, onClick}){
                     }}
                 >
                     <IconButton onClick={handleNoteDelete} size="small" sx={{ "&:hover": {color: "#d32f2f"} }}>
-                        <DeleteIcon fontSize="small"/>
+                        <DeleteOutlinedIcon fontSize="small"/>
                     </IconButton>
                 </Box>
             </Box>
@@ -121,7 +132,7 @@ export default function NoteCard({note, onClick}){
                 </Typography>
                 
                 <Typography variant="body2" color="text.secondary">
-                    Last edited on: {new Date(note?.updatedOn).toLocaleString()}
+                    Last edited on: {formatDate(note?.updatedOn)}
                 </Typography>
             </Box>
 

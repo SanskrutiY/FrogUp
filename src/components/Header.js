@@ -1,10 +1,11 @@
 import React from 'react';
-import { Box, Typography } from '@mui/material'
+import { Box, Typography, Tooltip } from '@mui/material'
 import { IconButton } from "@mui/material";
 import DarkModeIcon from '@mui/icons-material/DarkMode';
 import { happyFrog } from "../assets/frogs";
+import DeleteOutlinedIcon from '@mui/icons-material/DeleteOutlined';
 
-export default function Header() {
+export default function Header({ onBinClick }) {
 
     const handleToggleTheme = () => {
         alert("Dark Mode coming soon");
@@ -18,9 +19,16 @@ export default function Header() {
                     NoTeker
                 </Typography>
             </Box>
-            <IconButton onClick={handleToggleTheme}>
-                <DarkModeIcon/>
-            </IconButton>
+            <Box>
+                <IconButton onClick={handleToggleTheme}>
+                    <DarkModeIcon/>
+                </IconButton>
+                <Tooltip title="Bin">
+                    <IconButton size="small" onClick={onBinClick} sx={{ "&:hover": {color: "#d32f2f"} }}>
+                        <DeleteOutlinedIcon />
+                    </IconButton>
+                </Tooltip>
+            </Box>
         </Box>
     )
 }
