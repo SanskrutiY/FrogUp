@@ -5,11 +5,13 @@ import NoteForm from './NoteForm';
 import NoteList from './NoteList';
 import NoteView from './NoteView';
 import SearchBar from './SearchBar';
-import { Fab, Box, Paper, Typography, Tooltip, Divider } from '@mui/material';
+import Bin from './Bin';
+import { Fab, Box, Paper, Tooltip, Divider } from '@mui/material';
 import AddIcon from '@mui/icons-material/Add';
 import CloseIcon from '@mui/icons-material/Close';
 import CheckIcon from '@mui/icons-material/Check';
 import * as repository from '../repository/index';
+import Widgets from './Widgets';
 
 export const MODES = {
     EMPTY: "empty",
@@ -23,6 +25,8 @@ export default function Froggy(){
     const [allNotes, setAllNotes] = useState([]);
     const [error, setError] = useState("");
     const [filteredNotes, setFilteredNotes] = useState([]); // for search notes
+    const [binNotes, setBinNotes] = useState([]); // for recycle bin
+    const [openBin, setOpenBin] = useState(false);
     const [selectedNote, setSelectedNote] = useState({});
 
 // using forwardRef and useImperativeHandle in Froggy and NoteForm
@@ -118,6 +122,16 @@ export default function Froggy(){
         );
     }
 
+    const handleOnBinClick = () => {
+        repository.getDeletedNotes(
+            (notes) => {
+                setBinNotes(notes);
+                setOpenBin(true);
+            },
+            setError
+        );
+    };
+
     return(
     <Box 
         sx={{
@@ -137,7 +151,12 @@ export default function Froggy(){
             display: "flex",
             flexDirection: "column"
         }}>
-            <Header/>
+            <Header onBinClick={handleOnBinClick}/>
+            <Bin
+                notes={binNotes}
+                open={openBin}
+                onClose={() => setOpenBin(false)}
+            />
             <Divider sx={{ borderStyle: 'none', p: 1 }} />
             <SearchBar setFilteredNotes={setFilteredNotes} allNotes={allNotes}/>  {/* allNotes pathavle , setFilteredNotes bhetle */}
             <Divider sx={{ borderStyle: 'none', p: 1 }} />
@@ -180,7 +199,8 @@ export default function Froggy(){
 
         {/* Right Panel */}
         <Paper sx={{ width: 250, p: 2 }}>
-            <Typography>Will upgrade later</Typography>
+            {/* <Typography>Will upgrade later</Typography> */}
+            <Widgets setNotes={setAllNotes} setError={setError}/>
         </Paper>
     </Box>
     );  

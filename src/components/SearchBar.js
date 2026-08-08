@@ -1,5 +1,5 @@
 import React, { useState, useMemo, useEffect } from 'react';
-import { Box, TextField, Tooltip, Popover, Typography } from '@mui/material';
+import { Box, TextField, Tooltip, Popover, Typography, Button } from '@mui/material';
 import { IconButton } from "@mui/material";
 import CalendarMonthIcon from "@mui/icons-material/CalendarMonth";
 import { LocalizationProvider } from "@mui/x-date-pickers";
@@ -14,6 +14,7 @@ export default function SearchBar({setFilteredNotes, allNotes}){
     const [openCalDialog, setOpenCalDialog] = useState(null);
     const [calendarType, setCalendarType] = useState(null); // "single" | "from"
     const [error, setError] = useState("");
+    const [selectedDate, setSelectedDate] = useState(null); // so that i can select dates for both options and store it
 
     // const options = {
     //     keys: ['noteTitle', 'noteContent'],
@@ -99,11 +100,13 @@ export default function SearchBar({setFilteredNotes, allNotes}){
                                 size: "small",
                             },
                         }}
-                        onChange={(date) => {
-                            if (!date) return;
-                            const formattedDate = date.format("YYYY-MM-DD");
-                            // bug is that these apis give the deleted = 1 notes also
-                            // but jaude aata sathi
+                        onChange={(date) => setSelectedDate(date)}
+                    />
+                    <Button
+                        variant='contained'
+                        onClick={() => {
+                            if (!selectedDate) return;
+                            const formattedDate = selectedDate.format("YYYY-MM-DD");
                             if (calendarType === "single") {
                                 repository.getByParticularDate(
                                     formattedDate,
@@ -119,7 +122,9 @@ export default function SearchBar({setFilteredNotes, allNotes}){
                             }
                             setOpenCalDialog(null);
                         }}
-                    />
+                    >
+                        Apply
+                    </Button>
                 </Box>
             </Popover>
         </Box>
